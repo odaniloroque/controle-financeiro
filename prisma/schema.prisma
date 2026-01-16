@@ -1,0 +1,70 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Modelo de Categoria
+model Category {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  name      String
+  icon      String
+  color     String
+  type      CategoryType
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  transactions Transaction[]
+
+  @@map("categories")
+}
+
+enum CategoryType {
+  RECEITA
+  DESPESA
+}
+
+// Modelo de Transação
+model Transaction {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  type        TransactionType
+  amount      Decimal  @db.Decimal(10, 2)
+  description String
+  categoryId  String   @map("category_id")
+  date        DateTime
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@map("transactions")
+}
+
+enum TransactionType {
+  RECEITA
+  DESPESA
+}
+
+// Modelo de Perfil de Usuário (complementar ao Supabase Auth)
+model UserProfile {
+  id        String   @id @default(uuid())
+  userId    String   @unique @map("user_id")
+  name      String?
+  role      UserRole @default(USER)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("user_profiles")
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}

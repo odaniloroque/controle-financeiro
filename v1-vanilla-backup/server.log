@@ -1,0 +1,15 @@
+nohup: ignorando entrada
+127.0.0.1 - - [15/Jan/2026 21:30:03] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Jan/2026 21:30:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Jan/2026 21:30:06] "GET /styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Jan/2026 21:30:06] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [15/Jan/2026 21:30:07] "GET /auth.js HTTP/1.1" 200 -
+127.0.0.1 - - [15/Jan/2026 21:30:07] "GET /components/dashboard.js HTTP/1.1" 200 -
+127.0.0.1 - - [15/Jan/2026 21:30:07] "GET /components/login.js HTTP/1.1" 200 -
+127.0.0.1 - - [15/Jan/2026 21:30:07] "GET /config.js HTTP/1.1" 200 -
+127.0.0.1 - - [15/Jan/2026 21:30:07] "GET /components/pizza-menu.js HTTP/1.1" 200 -
+127.0.0.1 - - [15/Jan/2026 21:30:07] "GET /components/login.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Jan/2026 21:30:07] "GET /components/dashboard.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Jan/2026 21:30:07] "GET /components/pizza-menu.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Jan/2026 21:30:07] code 404, message File not found
+127.0.0.1 - - [15/Jan/2026 21:30:07] "GET /favicon.ico HTTP/1.1" 404 -

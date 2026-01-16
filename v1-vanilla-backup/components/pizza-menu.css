@@ -1,0 +1,201 @@
+/**
+ * Pizza Menu Styles
+ * Circular floating menu with smooth animations
+ */
+
+.pizza-menu-container {
+    position: fixed;
+    bottom: var(--space-xl);
+    right: var(--space-xl);
+    z-index: var(--z-sticky);
+}
+
+/* Menu Toggle Button */
+.pizza-menu-toggle {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    background: var(--gradient-primary);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-xl);
+    transition: all var(--transition-base);
+    position: relative;
+    z-index: var(--z-sticky);
+}
+
+.pizza-menu-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-2xl), var(--shadow-glow);
+}
+
+.pizza-menu-toggle:active {
+    transform: scale(0.95);
+}
+
+.pizza-menu-icon {
+    font-size: 1.5rem;
+    color: white;
+    transition: transform var(--transition-base);
+}
+
+.menu-open .pizza-menu-toggle {
+    transform: rotate(90deg);
+}
+
+/* Menu Items Container */
+.pizza-menu-items {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    pointer-events: none;
+}
+
+.menu-open .pizza-menu-items {
+    pointer-events: auto;
+}
+
+/* Individual Menu Items */
+.pizza-menu-item {
+    position: absolute;
+    bottom: 32px;
+    right: 32px;
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-full);
+    background: var(--item-color, var(--primary-500));
+    border: 3px solid var(--bg-primary);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-base);
+    opacity: 0;
+    transform: translate(0, 0) scale(0);
+    z-index: calc(var(--z-sticky) - 1);
+}
+
+/* Open state positioning */
+.menu-open .pizza-menu-item {
+    opacity: 1;
+    transform: translate(var(--item-x), var(--item-y)) scale(1);
+    transition-delay: calc(var(--item-index) * 0.05s);
+}
+
+.pizza-menu-item:hover {
+    transform: translate(var(--item-x), var(--item-y)) scale(1.15);
+    box-shadow: var(--shadow-xl);
+    z-index: var(--z-sticky);
+}
+
+.pizza-menu-item:hover .pizza-menu-item-label {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+/* Item Icon */
+.pizza-menu-item-icon {
+    font-size: 1.5rem;
+    transition: transform var(--transition-base);
+}
+
+.pizza-menu-item:hover .pizza-menu-item-icon {
+    transform: scale(1.1);
+}
+
+/* Item Label (appears on hover) */
+.pizza-menu-item-label {
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    transition: all var(--transition-base);
+    pointer-events: none;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--bg-tertiary);
+}
+
+/* Backdrop */
+.pizza-menu-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-base);
+    z-index: calc(var(--z-sticky) - 2);
+}
+
+.menu-open .pizza-menu-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .pizza-menu-container {
+        bottom: var(--space-lg);
+        right: var(--space-lg);
+    }
+
+    .pizza-menu-toggle {
+        width: 56px;
+        height: 56px;
+    }
+
+    .pizza-menu-icon {
+        font-size: 1.25rem;
+    }
+
+    .pizza-menu-item {
+        width: 52px;
+        height: 52px;
+        bottom: 28px;
+        right: 28px;
+    }
+
+    .pizza-menu-item-icon {
+        font-size: 1.25rem;
+    }
+
+    .pizza-menu-item-label {
+        font-size: 0.625rem;
+        bottom: -30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pizza-menu-container {
+        bottom: var(--space-md);
+        right: var(--space-md);
+    }
+
+    .pizza-menu-toggle {
+        width: 50px;
+        height: 50px;
+    }
+
+    .pizza-menu-item {
+        width: 48px;
+        height: 48px;
+        bottom: 25px;
+        right: 25px;
+    }
+}
